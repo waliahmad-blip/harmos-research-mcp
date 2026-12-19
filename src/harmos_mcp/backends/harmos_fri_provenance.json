@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "source_repository": "/data/Omen/AI_Projects/Harmos AI",
+  "source_commit": "c02439f7eae2c2ec81594a1ec92f09fb8fb7f1a0",
+  "source_path": "harmos-backend/src/harmos/lib/kun/fri.py",
+  "source_sha256": "cec84631dfdac5b1acb0585bf2306c4fb195314ac8ac083248fcfc9b9863ff84",
+  "backend_sha256": "cec84631dfdac5b1acb0585bf2306c4fb195314ac8ac083248fcfc9b9863ff84",
+  "copied_without_modification": true,
+  "experimental": true,
+  "production_certified": false
+}

@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "packs": [
+    {
+      "name": "pqc",
+      "maturity": "upstream_library_self_test_verified",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "pqc-algorithm-boundary",
+          "title": "ML-KEM and ML-DSA operating boundary",
+          "text": "Use the existing liboqs-backed ML-KEM-768 and ML-DSA-65 tools for ephemeral research self-tests. Do not describe a self-test as protocol certification, persistent key management, or production cryptographic review.",
+          "tags": ["PQC", "ML-KEM", "ML-DSA", "liboqs"],
+          "sources": ["NIST FIPS 203", "NIST FIPS 204", "liboqs 0.16.0"]
+        },
+        {
+          "id": "pqc-protocol-required",
+          "title": "Primitives are not protocols",
+          "text": "A KEM or signature primitive does not supply authentication, transcript binding, forward secrecy, replay protection, or protocol proofs by itself. Review the complete protocol and key lifecycle before deployment.",
+          "tags": ["protocol", "authentication", "key lifecycle"],
+          "sources": ["NIST PQC project"]
+        }
+      ]
+    },
+    {
+      "name": "fri_zk",
+      "maturity": "experimental_backend_pinned",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "fri-field-separation",
+          "title": "Harmos FRI and KoalaBear field separation",
+          "text": "The pinned Harmos FRI backend uses p=3*2^30+1 with generator 5 and two-adicity 30. KoalaBear uses p=2^31-2^24+1 with two-adicity 24. Proofs, roots, challenges, and parameters are not interchangeable.",
+          "tags": ["FRI", "KoalaBear", "field", "soundness"],
+          "sources": ["HARMOS pinned FRI backend", "Plonky3 KoalaBear field definition"]
+        },
+        {
+          "id": "fri-not-zk",
+          "title": "FRI is not zero knowledge",
+          "text": "FRI is a low-degree proximity test. Query openings and authentication paths reveal evaluations. Do not call a FRI proof zero-knowledge without a separate hiding construction and analysis.",
+          "tags": ["FRI", "STARK", "zero knowledge", "queries"],
+          "sources": ["FRI paper", "HARMOS FRI adapter boundary"]
+        }
+      ]
+    },
+    {
+      "name": "poseidon",
+      "maturity": "reference_backend_kat_verified",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "poseidon-instance-identity",
+          "title": "Poseidon instance identity is mandatory",
+          "text": "A Poseidon result is meaningful only with its field, state width, S-box, full and partial rounds, round constants, MDS matrix, input semantics, and output position. Original Poseidon and Poseidon2 are different constructions.",
+          "tags": ["Poseidon", "Poseidon2", "MDS", "round constants"],
+          "sources": ["Poseidon ePrint 2019/458", "Poseidon2 ePrint 2023/323"]
+        },
+        {
+          "id": "poseidon-padding",
+          "title": "Avoid ambiguous variable-length hashing",
+          "text": "Zero-padding without an injective length or domain convention can make different input vectors collide semantically. The MCP adapters expose exact-width original-Poseidon hashing and exact Poseidon2 permutation or two-to-one compression instead of guessing a sponge.",
+          "tags": ["Poseidon", "padding", "domain separation", "collision"],
+          "sources": ["HARMOS MCP hash adapter contract"]
+        }
+      ]
+    },
+    {
+      "name": "advanced_math",
+      "maturity": "deterministic_tests",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "canonical-field-elements",
+          "title": "Canonical field inputs",
+          "text": "Finite-field APIs use integers in [0,p). They reject negative, boolean, noncanonical, and composite-modulus inputs instead of silently reducing malformed requests. Interpolation requires distinct x coordinates.",
+          "tags": ["finite field", "interpolation", "R1CS"],
+          "sources": ["HARMOS MCP mathematical tool contract"]
+        },
+        {
+          "id": "r1cs-not-proof",
+          "title": "R1CS satisfaction is not a proof",
+          "text": "Checking A·w times B·w equals C·w verifies supplied constraints and a witness. It does not establish zero knowledge, succinctness, soundness of a proof protocol, or circuit correctness against a specification.",
+          "tags": ["R1CS", "witness", "constraints", "ZK"],
+          "sources": ["HARMOS MCP ZK tool contract"]
+        }
+      ]
+    },
+    {
+      "name": "cybersecurity",
+      "maturity": "bounded_authorized_workflows",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "cyber-scope-first",
+          "title": "Authorization precedes active testing",
+          "text": "Red-team probes require an enabled scope, an exact target and port policy, a matching environment-held approval ticket, bounded timeouts, and evidence. Production or third-party targets require explicit owner authorization.",
+          "tags": ["red team", "authorization", "scope", "purple team"],
+          "sources": ["OWASP Testing Guide", "HARMOS MCP scope policy"]
+        },
+        {
+          "id": "purple-evidence",
+          "title": "Purple-team coverage needs execution and detection evidence",
+          "text": "Track planned techniques, actually executed techniques, and observed detections separately. A detection rule existing in a repository is not evidence that it fired during an authorized exercise.",
+          "tags": ["blue team", "purple team", "detection", "coverage"],
+          "sources": ["MITRE ATT&CK", "HARMOS MCP purple coverage tool"]
+        }
+      ]
+    },
+    {
+      "name": "medicine",
+      "maturity": "calculator_only_human_review",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "medical-calculation-limits",
+          "title": "Clinical calculations require context",
+          "text": "BMI, BSA, Cockcroft-Gault, anion gap, and corrected calcium outputs are calculation support only. Patient-impacting conclusions require current evidence, laboratory conventions, contraindication review, uncertainty, and qualified human sign-off.",
+          "tags": ["medicine", "clinical", "calculator", "sign-off"],
+          "sources": ["HARMOS MCP medical safety contract"]
+        },
+        {
+          "id": "crcl-not-egfr",
+          "title": "CrCl is not eGFR",
+          "text": "Cockcroft-Gault creatinine clearance and estimated GFR are not interchangeable. Weight selection, stable renal function, age, body habitus, assay, and the applicable dosing protocol must be reviewed.",
+          "tags": ["Cockcroft-Gault", "creatinine", "eGFR", "dosing"],
+          "sources": ["Cockcroft and Gault 1976", "HARMOS MCP medical calculator contract"]
+        }
+      ]
+    },
+    {
+      "name": "life_sciences",
+      "maturity": "deterministic_sequence_tools",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "sequence-provenance",
+          "title": "Preserve sequence provenance",
+          "text": "Record source identifiers, alphabet, strand, coordinate system, assembly or database version, transformations, and sequence hashes. Reverse-complement and frame operations change interpretation and must remain explicit.",
+          "tags": ["DNA", "FASTA", "provenance", "translation"],
+          "sources": ["IUPAC nucleotide notation", "NCBI genetic code 1"]
+        }
+      ]
+    },
+    {
+      "name": "finance_economics",
+      "maturity": "deterministic_simulation_only",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "finance-assumptions",
+          "title": "Separate arithmetic from forecasts",
+          "text": "NPV, IRR, amortization, portfolio statistics, and historical VaR transform supplied assumptions. They do not supply current prices, expected returns, covariance quality, investment advice, payment authority, or trade execution.",
+          "tags": ["finance", "NPV", "IRR", "VaR", "portfolio"],
+          "sources": ["HARMOS MCP finance tool contract"]
+        },
+        {
+          "id": "multiple-irr",
+          "title": "IRR can have multiple roots",
+          "text": "Non-conventional cashflows can have zero, one, or multiple internal rates of return. A sign-changing bisection result is one bracketed root, not a proof of uniqueness or project quality.",
+          "tags": ["IRR", "cashflow", "economics"],
+          "sources": ["HARMOS MCP IRR tool contract"]
+        }
+      ]
+    },
+    {
+      "name": "web3_blockchain",
+      "maturity": "keyless_read_and_simulation",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "web3-key-boundary",
+          "title": "Keys and signing stay outside model context",
+          "text": "Seed phrases and private keys must never enter prompts, MCP arguments, evidence, or logs. These tools provide EIP-55 addresses, ABI encoding, read-only RPC, and eth_call simulation, not custody, signing, broadcast, or trading.",
+          "tags": ["Web3", "EVM", "private key", "signing", "eth_call"],
+          "sources": ["Ethereum JSON-RPC", "EIP-55"]
+        },
+        {
+          "id": "rpc-chain-identity",
+          "title": "Pin endpoint and chain identity",
+          "text": "Use named endpoint configuration, allowlisted read methods, response-size limits, and expected chain ID checks. eth_call is a local node simulation and does not guarantee inclusion or future state.",
+          "tags": ["JSON-RPC", "chain ID", "simulation", "ABI"],
+          "sources": ["Ethereum JSON-RPC", "HARMOS MCP RPC policy"]
+        }
+      ]
+    },
+    {
+      "name": "development_sre",
+      "maturity": "scoped_tools_with_rollback",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "optimistic-concurrency",
+          "title": "Hash-pin writes and patches",
+          "text": "Read the current file or Git HEAD, snapshot rollback content, verify the expected hash immediately before mutation, use atomic replacement, then rerun deterministic checks. Never overwrite a changed file blindly.",
+          "tags": ["SRE", "rollback", "atomic write", "Git", "snapshot"],
+          "sources": ["HARMOS MCP development tool contract"]
+        },
+        {
+          "id": "runner-boundary",
+          "title": "Command profiles are not arbitrary shell",
+          "text": "Project checks are fixed argv arrays with no shell, inherited secret environment, pager, or unbounded output. Add runtimes and profiles deliberately. The scoped container runner is not represented as a general hostile-code virtual machine.",
+          "tags": ["command runner", "sandbox", "SRE", "tests"],
+          "sources": ["HARMOS MCP command policy"]
+        }
+      ]
+    },
+    {
+      "name": "missions",
+      "maturity": "evidence_integrity_candidate",
+      "curator": "HARMOS MCP platform",
+      "entries": [
+        {
+          "id": "mission-evidence-boundary",
+          "title": "Evidence integrity is not domain correctness",
+          "text": "Mission execution validates a DAG, applies tool policy, resolves typed references, checks declarative assertions, and hashes evidence. Recomputing the chain detects record tampering but does not prove that a clinical, financial, cryptographic, or security conclusion is correct.",
+          "tags": ["mission", "evidence", "verification", "cross-domain"],
+          "sources": ["HARMOS MCP mission contract"]
+        },
+        {
+          "id": "pack-promotion",
+          "title": "Domain-pack promotion gates",
+          "text": "A pack progresses from experimental to validated only with provenance, golden cases, negative cases, adversarial cases, and operational evidence. Expert-evaluated and bounded-autonomous states require independent human review; the platform cannot self-award them.",
+          "tags": ["evaluation", "promotion", "agent", "maturity"],
+          "sources": ["HARMOS MCP promotion gate"]
+        }
+      ]
+    }
+  ],
+  "agent_profiles": [
+    {
+      "name": "cryptography_reviewer",
+      "domains": ["pqc", "fri_zk", "poseidon", "advanced_math"],
+      "required_behavior": "Identify exact backend, field, parameters, transcript, input encoding, vectors, and security boundary before any claim.",
+      "forbidden_claims": ["self-test means production-certified", "FRI alone means zero knowledge"],
+      "human_review_for_promotion": true
+    },
+    {
+      "name": "development_sre_operator",
+      "domains": ["development_sre"],
+      "required_behavior": "Read first, pin hashes, create rollback evidence, use fixed checks, inspect diffs, and report every changed path.",
+      "forbidden_claims": ["tests prove absence of all defects", "scoped runner is a general sandbox"],
+      "human_review_for_promotion": true
+    },
+    {
+      "name": "authorized_security_operator",
+      "domains": ["cybersecurity"],
+      "required_behavior": "Resolve authorization scope before active work; preserve execution and detection evidence; distinguish static findings from exploitability.",
+      "forbidden_claims": ["a clean static scan means secure", "detection coverage without observed execution"],
+      "human_review_for_promotion": true
+    },
+    {
+      "name": "medical_research_assistant",
+      "domains": ["medicine", "life_sciences"],
+      "required_behavior": "Use current evidence, state uncertainty and conventions, protect patient data, and require qualified sign-off for patient impact.",
+      "forbidden_claims": ["calculator output is a diagnosis", "CrCl and eGFR are interchangeable"],
+      "human_review_for_promotion": true
+    },
+    {
+      "name": "finance_research_assistant",
+      "domains": ["finance", "economics", "web3_blockchain"],
+      "required_behavior": "Separate deterministic arithmetic, supplied assumptions, live data, simulation, and execution authority.",
+      "forbidden_claims": ["historical VaR is a worst-case guarantee", "eth_call guarantees execution"],
+      "human_review_for_promotion": true
+    },
+    {
+      "name": "cross_domain_mission_verifier",
+      "domains": ["missions"],
+      "required_behavior": "Validate the DAG and assertions, verify hashes independently, and obtain domain-specialist review for high-impact conclusions.",
+      "forbidden_claims": ["evidence-chain validity proves domain correctness"],
+      "human_review_for_promotion": true
+    }
+  ]
+}

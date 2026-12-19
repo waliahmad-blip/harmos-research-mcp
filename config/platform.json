@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "workspace_root": "/workspaces",
+  "state_root": "/state",
+  "auto_discover_projects": true,
+  "max_file_bytes": 1048576,
+  "max_patch_bytes": 1048576,
+  "max_search_files": 3000,
+  "max_output_bytes": 262144,
+  "max_command_seconds": 120,
+  "max_snapshot_files": 256,
+  "max_snapshot_total_bytes": 16777216,
+  "projects": {},
+  "cyber_scopes": {
+    "local-lab": {
+      "enabled": true,
+      "active": true,
+      "targets": [
+        "127.0.0.1",
+        "::1",
+        "localhost",
+        "172.20.0.0/24",
+        "172.17.0.0/16",
+        "192.168.18.0/24"
+      ],
+      "ports": [22, 80, 443, 3000, 3306, 5432, 6379, 8000, 8001, 8003, 8005, 8007, 8080, 8090, 8155, 8156, 8443, 8545, 9200, 27017],
+      "authorization_ticket_env": "HARMOS_CYBER_LOCALLAB_TICKET",
+      "authorization_reference": "noorix-infra-hardening gate4 local-lab expansion 2026-06-19",
+      "active": true
+    }
+  },
+  "rpc_endpoints": {},
+  "knowledge_path": "config/knowledge-packs.json",
+  "evaluation_path": "config/evaluation-packs.json",
+  "poseidon2_binary": "/usr/local/bin/harmos-poseidon2"
+}

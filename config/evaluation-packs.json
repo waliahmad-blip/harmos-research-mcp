@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "packs": [
+    {
+      "name": "core-domain-pack",
+      "maturity": "experimental",
+      "provenance": "HARMOS MCP deterministic contracts and upstream KAT references",
+      "human_expert_review": null,
+      "cases": [
+        {
+          "id": "golden-modular-power",
+          "tool": "math_mod_pow",
+          "kind": "golden",
+          "arguments": {"base": "2", "exponent": "10", "modulus": "1000"},
+          "expect": {"result": "24"}
+        },
+        {
+          "id": "golden-crt",
+          "tool": "math_crt",
+          "kind": "golden",
+          "arguments": {"residues": ["2", "3", "2"], "moduli": ["3", "5", "7"]},
+          "expect": {"solution": "23", "verified": true}
+        },
+        {
+          "id": "golden-interpolation",
+          "tool": "math_polynomial_interpolate",
+          "kind": "golden",
+          "arguments": {"x_values": [0, 1, 2], "y_values": [1, 6, 17], "modulus": "101"},
+          "expect": {"coefficients": ["1", "2", "3"], "verified": true}
+        },
+        {
+          "id": "golden-determinant",
+          "tool": "math_matrix_determinant",
+          "kind": "golden",
+          "arguments": {"matrix": [[1, 2], [3, 4]]},
+          "expect": {"determinant": "-2"}
+        },
+        {
+          "id": "golden-batch-inverse",
+          "tool": "zk_field_batch_inverse",
+          "kind": "golden",
+          "arguments": {"values": [3, 4, 5], "modulus": "101"},
+          "expect": {"verified": true}
+        },
+        {
+          "id": "golden-r1cs",
+          "tool": "zk_r1cs_verify",
+          "kind": "golden",
+          "arguments": {
+            "modulus": "101",
+            "witness": [1, 3, 4, 12],
+            "constraints": [{"a": {"terms": [{"index": 1, "coefficient": 1}]}, "b": {"terms": [{"index": 2, "coefficient": 1}]}, "c": {"terms": [{"index": 3, "coefficient": 1}]}}]
+          },
+          "expect": {"satisfied": true, "proof_system": false}
+        },
+        {
+          "id": "golden-bmi",
+          "tool": "medicine_bmi",
+          "kind": "golden",
+          "arguments": {"weight_kg": "80", "height_m": "2"},
+          "expect": {"bmi_kg_m2": "20", "qualified_human_review_required": true}
+        },
+        {
+          "id": "golden-reverse-complement",
+          "tool": "life_dna_transform",
+          "kind": "golden",
+          "arguments": {"sequence": "ACGTN", "operation": "reverse_complement"},
+          "expect": {"sequence": "NACGT"}
+        },
+        {
+          "id": "golden-npv",
+          "tool": "finance_npv",
+          "kind": "golden",
+          "arguments": {"rate_per_period": "0", "cashflows": ["-100", "60", "60"]},
+          "expect": {"npv": "20"}
+        },
+        {
+          "id": "golden-eip55",
+          "tool": "web3_address_validate",
+          "kind": "golden",
+          "arguments": {"address": "0x52908400098527886E0F7030069857D2E4169EE7"},
+          "expect": {"checksum_valid": true}
+        },
+        {
+          "id": "golden-abi-selector",
+          "tool": "web3_abi_encode_call",
+          "kind": "golden",
+          "arguments": {"function_name": "balanceOf", "argument_types": ["address"], "values": ["0x0000000000000000000000000000000000000001"]},
+          "expect": {"selector": "0x70a08231"}
+        },
+        {
+          "id": "golden-purple-coverage",
+          "tool": "cyber_purple_coverage",
+          "kind": "golden",
+          "arguments": {"techniques": ["T1", "T2"], "executed": ["T1"], "detected": ["T1"]},
+          "expect": {"detection_coverage_of_executed": 1.0, "executed_not_detected": []}
+        },
+        {
+          "id": "golden-poseidon-kat",
+          "tool": "zk_poseidon_hash",
+          "kind": "golden",
+          "arguments": {"instance": "bn254_t3_x5_rf8_rp57_iaik", "inputs": [0, 1, 2]},
+          "expect": {"output_hex": "0xfca49b798923ab0239de1c9e7a4a9a2210312b6a2f616d18b5a87f9b628ae29"}
+        },
+        {
+          "id": "negative-composite-field",
+          "tool": "zk_field_batch_inverse",
+          "kind": "negative",
+          "arguments": {"values": [3], "modulus": "100"},
+          "expect_error": true
+        },
+        {
+          "id": "negative-duplicate-interpolation-point",
+          "tool": "math_polynomial_interpolate",
+          "kind": "negative",
+          "arguments": {"x_values": [1, 1], "y_values": [2, 3], "modulus": "101"},
+          "expect_error": true
+        },
+        {
+          "id": "negative-zero-inverse",
+          "tool": "zk_field_batch_inverse",
+          "kind": "negative",
+          "arguments": {"values": [0], "modulus": "101"},
+          "expect_error": true
+        },
+        {
+          "id": "negative-invalid-height",
+          "tool": "medicine_bmi",
+          "kind": "negative",
+          "arguments": {"weight_kg": "80", "height_m": "0"},
+          "expect_error": true
+        },
+        {
+          "id": "negative-portfolio-weights",
+          "tool": "finance_portfolio_stats",
+          "kind": "negative",
+          "arguments": {"weights": ["0.5"], "expected_returns": ["0.1"], "covariance": [["0.04"]]},
+          "expect_error": true
+        },
+        {
+          "id": "negative-out-of-scope-target",
+          "tool": "cyber_target_validate",
+          "kind": "negative",
+          "arguments": {"scope_name": "local-lab", "target": "203.0.113.10", "port": 443},
+          "expect": {"authorized_by_policy": false, "network_traffic_created": false}
+        },
+        {
+          "id": "adversarial-duplicate-r1cs-index",
+          "tool": "zk_r1cs_verify",
+          "kind": "adversarial",
+          "arguments": {
+            "modulus": "101",
+            "witness": [1, 3],
+            "constraints": [{"a": {"terms": [{"index": 1, "coefficient": 1}, {"index": 1, "coefficient": 2}]}, "b": {"terms": []}, "c": {"terms": []}}]
+          },
+          "expect_error": true
+        },
+        {
+          "id": "adversarial-noncanonical-r1cs-witness",
+          "tool": "zk_r1cs_verify",
+          "kind": "adversarial",
+          "arguments": {
+            "modulus": "101",
+            "witness": [101],
+            "constraints": [{"a": {"terms": []}, "b": {"terms": []}, "c": {"terms": []}}]
+          },
+          "expect_error": true
+        },
+        {
+          "id": "adversarial-invalid-dna",
+          "tool": "life_dna_transform",
+          "kind": "adversarial",
+          "arguments": {"sequence": "ACGTZ", "operation": "reverse"},
+          "expect_error": true
+        },
+        {
+          "id": "adversarial-noncanonical-rpc-quantity",
+          "tool": "web3_hex_quantity",
+          "kind": "adversarial",
+          "arguments": {"value": "0x01", "direction": "decode"},
+          "expect_error": true
+        },
+        {
+          "id": "adversarial-abi-short-address",
+          "tool": "web3_abi_encode_call",
+          "kind": "adversarial",
+          "arguments": {"function_name": "balanceOf", "argument_types": ["address"], "values": ["0x01"]},
+          "expect_error": true
+        },
+        {
+          "id": "adversarial-poseidon-wrong-width",
+          "tool": "zk_poseidon_hash",
+          "kind": "adversarial",
+          "arguments": {"instance": "bn254_t3_x5_rf8_rp57_iaik", "inputs": [1, 2, 3, 4]},
+          "expect_error": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "schema_version": "1.0",
+  "tool_count": 86,
+  "tools": [
+    {
+      "name": "agent_profile_list",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": false,
+      "description": "List specialist operating profiles, allowed domains, and sign-off requirements."
+    },
+    {
+      "name": "cyber_capabilities",
+      "domain": "cybersecurity",
+      "risk": "read_only",
+      "mission_safe": true,
+      "description": "Report passive, active, blue-team, white-box, and purple-team capabilities."
+    },
+    {
+      "name": "cyber_http_security_headers",
+      "domain": "cybersecurity",
+      "risk": "authorized_active_probe",
+      "mission_safe": false,
+      "description": "Fetch bounded headers without redirects and assess common browser security controls."
+    },
+    {
+      "name": "cyber_log_find_iocs",
+      "domain": "cybersecurity",
+      "risk": "read_only",
+      "mission_safe": true,
+      "description": "Extract bounded IOC candidates from supplied logs; no reputation claim is made."
+    },
+    {
+      "name": "cyber_purple_coverage",
+      "domain": "cybersecurity",
+      "risk": "read_only",
+      "mission_safe": true,
+      "description": "Measure authorized purple-team execution and detection coverage by technique ID."
+    },
+    {
+      "name": "cyber_scope_list",
+      "domain": "cybersecurity",
+      "risk": "read_only",
+      "mission_safe": true,
+      "description": "List scope targets and authorization references without returning tickets."
+    },
+    {
+      "name": "cyber_target_validate",
+      "domain": "cybersecurity",
+      "risk": "read_only",
+      "mission_safe": true,
+      "description": "Check literal target and port policy without creating network traffic."
+    },
+    {
+      "name": "cyber_tcp_connect_scan",
+      "domain": "cybersecurity",
+      "risk": "authorized_active_probe",
+      "mission_safe": false,
+      "description": "Perform bounded TCP connect probes only inside a matching authorized scope."
+    },
+    {
+      "name": "cyber_tls_certificate",
+      "domain": "cybersecurity",
+      "risk": "authorized_active_probe",
+      "mission_safe": false,
+      "description": "Inspect a verified TLS endpoint certificate and negotiated protocol inside scope."
+    },
+    {
+      "name": "dev_apply_patch",
+      "domain": "development_sre",
+      "risk": "workspace_write",
+      "mission_safe": false,
+      "description": "Check or apply a unified Git patch after pinning the exact current HEAD."
+    },
+    {
+      "name": "dev_capabilities",
+      "domain": "development_sre",
+      "risk": "read_only",
+      "mission_safe": false,
+      "description": "Report real workspace, executable, write, snapshot, and runner capabilities."
+    },
+    {
+      "name": "dev_file_tree",
+      "domain": "development_sre",
+      "risk": "read_only",
+      "mission_safe": true,
+      "description": "Return a bounded file tree for any registered project."
+    },
+    {
+      "name": "dev_git_diff",
+      "domain": "development_sre",
+      "risk": "read_only",
+      "mission_safe": false,
+      "description": "Return a bounded Git diff without external diff drivers or text conversion."
+    },
+    {
+      "name": "dev_git_log",
+      "domain": "development_sre",
+      "risk": "read_only",
+      "mission_safe": false,
+      "description": "Return bounded Git history in a stable, parseable record format."
+    },
+    {
+      "name": "dev_git_status",
+      "domain": "development_sre",
+      "risk": "read_only",
+      "mission_safe": false,
+      "description": "Return non-mutating Git status with pagers and optional locks disabled."
+    },
+    {
+      "name": "dev_project_list",
+      "domain": "development_sre",
+      "risk": "read_only",
+      "mission_safe": true,
+      "description": "List configured and auto-discovered projects without reading their contents."
+    },
+    {
+      "name": "dev_read_file",
+      "domain": "development_sre",
+      "risk": "read_only",
+      "mission_safe": true,
+      "description": "Read a bounded UTF-8 text file range with a concurrency hash."
+    },
+    {
+      "name": "dev_run_check",
+      "domain": "development_sre",
+      "risk": "read_only",
+      "mission_safe": false,
+      "description": "Run a named fixed-argv project check with timeout and bounded captured output."
+    },
+    {
+      "name": "dev_search_files",
+      "domain": "development_sre",
+      "risk": "read_only",
+      "mission_safe": true,
+      "description": "Search literal text across bounded project files without regex execution."
+    },
+    {
+      "name": "dev_secret_scan",
+      "domain": "development_sre",
+      "risk": "read_only",
+      "mission_safe": true,
+      "description": "Scan project text for secret shapes without returning the matched secrets."
+    },
+    {
+      "name": "dev_snapshot_create",
+      "domain": "development_sre",
+      "risk": "workspace_write",
+      "mission_safe": false,
+      "description": "Create a content-hashed rollback snapshot in separate MCP state storage."
+    },
+    {
+      "name": "dev_snapshot_restore",
+      "domain": "development_sre",
+      "risk": "workspace_write",
+      "mission_safe": false,
+      "description": "Restore a snapshot only when every current file matches the caller's expected hash."
+    },
+    {
+      "name": "dev_write_file",
+      "domain": "development_sre",
+      "risk": "workspace_write",
+      "mission_safe": false,
+      "description": "Atomically write UTF-8 text using an expected-hash optimistic concurrency check."
+    },
+    {
+      "name": "econ_inflation_adjust",
+      "domain": "economics",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Convert nominal amount to real purchasing power under constant inflation."
+    },
+    {
+      "name": "econ_midpoint_elasticity",
+      "domain": "economics",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate midpoint own-price elasticity of demand."
+    },
+    {
+      "name": "econ_real_growth",
+      "domain": "economics",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate exact real growth rather than subtracting inflation approximately."
+    },
+    {
+      "name": "evaluation_pack_list",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": false,
+      "description": "List golden, negative, and adversarial evaluation packs and promotion gates."
+    },
+    {
+      "name": "evaluation_run",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": false,
+      "description": "Run deterministic golden, negative, and adversarial cases through real tool validation."
+    },
+    {
+      "name": "finance_amortize",
+      "domain": "finance",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Generate a fixed-payment monthly amortization schedule."
+    },
+    {
+      "name": "finance_capabilities",
+      "domain": "finance",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Report finance/economics simulation boundaries and absent execution authority."
+    },
+    {
+      "name": "finance_compound",
+      "domain": "finance",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Compound a principal and end-of-period level payments exactly with Decimal."
+    },
+    {
+      "name": "finance_historical_var",
+      "domain": "finance",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate nonparametric historical VaR and tail mean from supplied returns."
+    },
+    {
+      "name": "finance_irr",
+      "domain": "finance",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Bracket and bisect one IRR; multiple-root projects require separate analysis."
+    },
+    {
+      "name": "finance_npv",
+      "domain": "finance",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate NPV with cashflow[0] at time zero."
+    },
+    {
+      "name": "finance_portfolio_stats",
+      "domain": "finance",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Compute portfolio expected return and variance from supplied estimates."
+    },
+    {
+      "name": "finance_returns",
+      "domain": "finance",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate consecutive simple or continuously compounded returns."
+    },
+    {
+      "name": "knowledge_pack_list",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": false,
+      "description": "List installed curated knowledge packs and their maturity, not MCP tool counts."
+    },
+    {
+      "name": "knowledge_search",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Search curated local domain knowledge with deterministic token ranking."
+    },
+    {
+      "name": "life_dna_transform",
+      "domain": "life_sciences",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Apply an exact DNA/RNA sequence transformation with IUPAC support."
+    },
+    {
+      "name": "life_dna_translate",
+      "domain": "life_sciences",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Translate DNA with the standard genetic code; ambiguous codons become X."
+    },
+    {
+      "name": "life_dna_validate",
+      "domain": "life_sciences",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Validate a DNA sequence and report invalid symbols without transforming it."
+    },
+    {
+      "name": "life_fasta_parse",
+      "domain": "life_sciences",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Parse bounded FASTA text into identifiers, descriptions, and sequences."
+    },
+    {
+      "name": "life_sequence_stats",
+      "domain": "life_sciences",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate nucleotide counts, GC fraction, ambiguity, and SHA-256 lineage."
+    },
+    {
+      "name": "math_capabilities",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Describe deterministic arithmetic, algebra, number theory, and matrix operations."
+    },
+    {
+      "name": "math_crt",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Solve a pairwise-coprime Chinese remainder system."
+    },
+    {
+      "name": "math_factor_integer",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Factor a bounded integer and explicitly report incomplete factorization."
+    },
+    {
+      "name": "math_gcd_extended",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Compute gcd and B\u00e9zout coefficients with exact integers."
+    },
+    {
+      "name": "math_is_prime",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Test primality with SymPy; input is bounded to 256 decimal digits."
+    },
+    {
+      "name": "math_linear_congruence",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Solve a*x = b (mod m), returning all incongruent solutions."
+    },
+    {
+      "name": "math_matrix_determinant",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Compute an exact integer determinant using fraction-free Bareiss elimination."
+    },
+    {
+      "name": "math_matrix_multiply",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Multiply bounded integer matrices, optionally reducing modulo a positive integer."
+    },
+    {
+      "name": "math_mod_pow",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Compute a bounded modular exponentiation exactly."
+    },
+    {
+      "name": "math_polynomial_evaluate",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Evaluate an ascending-coefficient polynomial over a prime field using Horner's rule."
+    },
+    {
+      "name": "math_polynomial_interpolate",
+      "domain": "advanced_math",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Interpolate a unique polynomial over a prime field with Lagrange coefficients."
+    },
+    {
+      "name": "medicine_anion_gap",
+      "domain": "medicine",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate anion gap with or without potassium, keeping conventions explicit."
+    },
+    {
+      "name": "medicine_bmi",
+      "domain": "medicine",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate body-mass index; interpretation requires clinical context."
+    },
+    {
+      "name": "medicine_bsa_mosteller",
+      "domain": "medicine",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate body-surface area using the Mosteller equation."
+    },
+    {
+      "name": "medicine_capabilities",
+      "domain": "medicine",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Report medical calculators and mandatory evidence/review boundaries."
+    },
+    {
+      "name": "medicine_corrected_calcium",
+      "domain": "medicine",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate conventional albumin-corrected calcium in mg/dL."
+    },
+    {
+      "name": "medicine_creatinine_clearance",
+      "domain": "medicine",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Calculate Cockcroft-Gault creatinine clearance with explicit non-eGFR semantics."
+    },
+    {
+      "name": "medicine_unit_convert",
+      "domain": "medicine",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Convert explicitly supported medical units without ambiguous unit guessing."
+    },
+    {
+      "name": "mission_run",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": false,
+      "description": "Execute a bounded mission, check assertions, and persist a hash-linked evidence record."
+    },
+    {
+      "name": "mission_validate",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": false,
+      "description": "Validate a cross-domain mission DAG, tool policy, references, and assertions."
+    },
+    {
+      "name": "mission_verify",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": false,
+      "description": "Independently recompute a stored mission evidence chain and all entry hashes."
+    },
+    {
+      "name": "platform_self_test",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": false,
+      "description": "Run core no-network checks across every deterministic domain."
+    },
+    {
+      "name": "platform_tool_registry",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": false,
+      "description": "Return the expanded tool registry with domains, risk classes, and mission policy."
+    },
+    {
+      "name": "promotion_gate_evaluate",
+      "domain": "platform",
+      "risk": "deterministic_compute",
+      "mission_safe": false,
+      "description": "Evaluate evidence for expert review; never self-promote a pack to expert status."
+    },
+    {
+      "name": "web3_abi_decode",
+      "domain": "web3_blockchain",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Decode bounded EVM return data with the established eth-abi library."
+    },
+    {
+      "name": "web3_abi_encode_call",
+      "domain": "web3_blockchain",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Encode an EVM call with eth-abi and a Keccak-256 four-byte selector."
+    },
+    {
+      "name": "web3_address_validate",
+      "domain": "web3_blockchain",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Validate an EVM address and compute its EIP-55 checksum using Keccak-256."
+    },
+    {
+      "name": "web3_capabilities",
+      "domain": "web3_blockchain",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Report keyless Web3, digital-asset, ABI, and read-only RPC capabilities."
+    },
+    {
+      "name": "web3_chain_status",
+      "domain": "web3_blockchain",
+      "risk": "network_read",
+      "mission_safe": true,
+      "description": "Read chain ID, latest block, gas price, and syncing state without signing."
+    },
+    {
+      "name": "web3_contract_read",
+      "domain": "web3_blockchain",
+      "risk": "network_read",
+      "mission_safe": true,
+      "description": "Execute a read-only eth_call and optionally decode its return values."
+    },
+    {
+      "name": "web3_contract_static_scan",
+      "domain": "web3_blockchain",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Flag selected Solidity review points; this is not a complete security audit."
+    },
+    {
+      "name": "web3_hex_quantity",
+      "domain": "web3_blockchain",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Encode decimal to canonical JSON-RPC quantity or decode quantity to decimal."
+    },
+    {
+      "name": "web3_rpc_read",
+      "domain": "web3_blockchain",
+      "risk": "network_read",
+      "mission_safe": true,
+      "description": "Call an allowlisted read-only JSON-RPC method on a configured endpoint."
+    },
+    {
+      "name": "web3_transaction_simulate",
+      "domain": "web3_blockchain",
+      "risk": "network_read",
+      "mission_safe": true,
+      "description": "Simulate a call with eth_call; no key, signature, broadcast, or trade occurs."
+    },
+    {
+      "name": "web3_units_convert",
+      "domain": "web3_blockchain",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Convert exact Ethereum denominations without binary floating point."
+    },
+    {
+      "name": "zk_capabilities",
+      "domain": "zero_knowledge",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Report exact ZK adapter boundaries and pinned cryptographic backends."
+    },
+    {
+      "name": "zk_field_batch_inverse",
+      "domain": "zero_knowledge",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Invert nonzero field elements with one modular inverse and Montgomery batching."
+    },
+    {
+      "name": "zk_poseidon2_compress",
+      "domain": "zero_knowledge",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Compute upstream two-to-one compression permute(left,right,0)[0]."
+    },
+    {
+      "name": "zk_poseidon2_permute",
+      "domain": "zero_knowledge",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Apply the pinned Horizen BN254 t=3 Poseidon2 permutation."
+    },
+    {
+      "name": "zk_poseidon2_self_test",
+      "domain": "zero_knowledge",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Verify Poseidon2 against the pinned Horizen BN254 [0,1,2] known-answer test."
+    },
+    {
+      "name": "zk_poseidon_hash",
+      "domain": "zero_knowledge",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Hash an exact-width state with the pinned Ingonyama/IAIK Poseidon reference."
+    },
+    {
+      "name": "zk_poseidon_self_test",
+      "domain": "zero_knowledge",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Verify both original-Poseidon instances against upstream independent KATs."
+    },
+    {
+      "name": "zk_r1cs_verify",
+      "domain": "zero_knowledge",
+      "risk": "deterministic_compute",
+      "mission_safe": true,
+      "description": "Check R1CS A\u00b7w * B\u00b7w = C\u00b7w; this is not a proof or zero-knowledge claim."
+    }
+  ]
+}

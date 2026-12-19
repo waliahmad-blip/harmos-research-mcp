@@ -733,8 +733,8 @@
       "entry_gate": "qualified_clinical_governance_and_signoff"
     }
   },
-  "version": "0.4.0",
-  "expanded_tool_count": 86,
+  "version": "0.4.1",
+  "expanded_tool_count": 95,
   "total_tool_count": 95,
   "maturity": "validated",
   "validation_scope": "deterministic_and_live_self_tests_not_expert_certification",

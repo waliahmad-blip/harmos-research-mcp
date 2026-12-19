@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "tool_count": 86,
+  "tool_count": 95,
   "tools": [
     {
       "name": "agent_profile_list",
@@ -255,6 +255,34 @@
       "description": "Calculate consecutive simple or continuously compounded returns."
     },
     {
+      "name": "fri_capabilities",
+      "domain": "platform",
+      "risk": "read_only",
+      "mission_safe": false,
+      "description": ""
+    },
+    {
+      "name": "fri_prove",
+      "domain": "platform",
+      "risk": "experimental_cryptographic_research",
+      "mission_safe": false,
+      "description": ""
+    },
+    {
+      "name": "fri_self_test",
+      "domain": "platform",
+      "risk": "experimental_cryptographic_research",
+      "mission_safe": false,
+      "description": ""
+    },
+    {
+      "name": "fri_verify",
+      "domain": "platform",
+      "risk": "experimental_cryptographic_research",
+      "mission_safe": false,
+      "description": ""
+    },
+    {
       "name": "knowledge_pack_list",
       "domain": "platform",
       "risk": "deterministic_compute",
@@ -358,6 +386,13 @@
       "risk": "deterministic_compute",
       "mission_safe": true,
       "description": "Multiply bounded integer matrices, optionally reducing modulo a positive integer."
+    },
+    {
+      "name": "math_mod_inverse",
+      "domain": "platform",
+      "risk": "read_only",
+      "mission_safe": false,
+      "description": ""
     },
     {
       "name": "math_mod_pow",
@@ -465,11 +500,39 @@
       "description": "Return the expanded tool registry with domains, risk classes, and mission policy."
     },
     {
+      "name": "pqc_capabilities",
+      "domain": "platform",
+      "risk": "read_only",
+      "mission_safe": false,
+      "description": ""
+    },
+    {
+      "name": "pqc_kem_self_test",
+      "domain": "platform",
+      "risk": "ephemeral_cryptographic_self_test",
+      "mission_safe": false,
+      "description": ""
+    },
+    {
+      "name": "pqc_signature_self_test",
+      "domain": "platform",
+      "risk": "ephemeral_cryptographic_self_test",
+      "mission_safe": false,
+      "description": ""
+    },
+    {
       "name": "promotion_gate_evaluate",
       "domain": "platform",
       "risk": "deterministic_compute",
       "mission_safe": false,
       "description": "Evaluate evidence for expert review; never self-promote a pack to expert status."
+    },
+    {
+      "name": "research_status",
+      "domain": "platform",
+      "risk": "read_only",
+      "mission_safe": false,
+      "description": ""
     },
     {
       "name": "web3_abi_decode",
